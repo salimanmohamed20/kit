@@ -22,10 +22,10 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
-    {
-        Gate::before(function (User $user, string $ability) {
-    return $user->role?->abilities->pluck('value')->contains([$ability, '*']) ? true : null;
-});
-    }
+  public function boot(): void
+{
+    Gate::before(fn(User $user, string $ability) => $user->role?->abilities->pluck('value')->contains($ability) || str($ability)->contains('*') ? true : null);
+}
+
+    
 }
